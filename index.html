@@ -1,0 +1,3399 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>BY8OSHIK // АРХИТЕКТУРА САЙТОВ, TELEGRAM-БОТОВ И ИИ-СИСТЕМ</title>
+  <meta name="description" content="Разработка премиальных веб-сайтов, сложных Telegram-ботов, WebApps и автономных ИИ-менеджеров 24/7 для бизнеса. Архитектурный минимализм, высокая конверсия и автоматизация продаж. Связь: @by8oshik." />
+  <meta name="keywords" content="разработка сайтов, создание telegram ботов, ии ассистент для бизнеса, автоматизация продаж, веб студия, telegram mini apps, ai агент, by8oshik" />
+  <meta name="author" content="@by8oshik" />
+  <meta name="theme-color" content="#050505" />
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BY8OSHIK // DIGITAL ARCHITECTURE: WEB, BOTS & AI" />
+  <meta property="og:description" content="Проектирование высококонверсионных сайтов, Telegram-ботов с оплатой и автономных ИИ-агентов 24/7. Прямой контакт: @by8oshik" />
+  <meta property="og:site_name" content="BY8OSHIK STUDIO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BY8OSHIK // WEB, TELEGRAM BOTS & AI SYSTEMS" />
+  <meta name="twitter:description" content="Инженерная разработка цифровых активов для бизнеса. Проверьте демо прямо на сайте." />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "BY8OSHIK Digital Architecture",
+    "description": "Разработка премиальных сайтов, Telegram-ботов и внедрение ИИ-менеджеров 24/7 для автоматизации бизнеса.",
+    "url": "https://t.me/by8oshik",
+    "sameAs": ["https://t.me/by8oshik"],
+    "priceRange": "₽₽ - ₽₽₽",
+    "areaServed": "RU, CIS, Worldwide",
+    "knowsAbout": ["Web Development", "Telegram Bots", "Telegram Mini Apps", "AI Agents", "CRM Automation"]
+  }
+  </script>
+
+  <!-- Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js CDN for Interactive 3D Artifact -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-void: #050505;
+      --bg-graphite: #0D0D0D;
+      --bg-elevated: #121212;
+      --fg-milk: #ECEBE6;
+      --fg-muted: #8E8D88;
+      --fg-dim: #52514E;
+      --line: rgba(236, 235, 230, 0.13);
+      --line-strong: rgba(236, 235, 230, 0.34);
+      --accent-glow: rgba(236, 235, 230, 0.07);
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-void);
+      color: var(--fg-milk);
+      font-family: var(--font-sans);
+      scroll-behavior: smooth;
+      selection-background-color: var(--fg-milk);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: var(--fg-milk);
+      color: var(--bg-void);
+    }
+
+    body {
+      background-color: transparent;
+      color: var(--fg-milk);
+      overflow-x: hidden;
+      line-height: 1.55;
+      position: relative;
+    }
+
+    @media (pointer: fine) {
+      body, a, button, input, select, textarea, label, [role="button"] {
+        cursor: none;
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-void);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(236, 235, 230, 0.24);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--fg-milk);
+    }
+
+    /* ==========================================
+       1. REACTIVE GENERATIVE BACKGROUND CANVAS
+       ========================================== */
+    #reactive-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 25%, #0b0b0b 0%, #050505 75%);
+    }
+
+    /* Subtle architectural noise grain overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================
+       PRELOADER (RICK OWENS MONOLITH BOOT)
+       ========================================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: #050505;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 36px;
+      border: 1px solid var(--line);
+      transition: opacity 0.75s var(--ease-out-expo), visibility 0.75s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+    }
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-18px);
+      pointer-events: none;
+    }
+    .preloader-top, .preloader-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+    .preloader-center {
+      max-width: 540px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .preloader-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4vw, 42px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .preloader-bar-track {
+      width: 100%;
+      height: 1px;
+      background: rgba(236, 235, 230, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+    .preloader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--fg-milk);
+      transition: width 0.08s linear;
+    }
+    .preloader-log {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================
+       TACTICAL CROSSHAIR CURSOR
+       ========================================== */
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--fg-milk);
+      transition: transform 0.15s ease;
+    }
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(236, 235, 230, 0.42);
+      transition: width 0.25s var(--ease-out-expo), height 0.25s var(--ease-out-expo), border-color 0.25s ease, background-color 0.25s ease, transform 0.08s linear;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cursor-ring::before, .cursor-ring::after {
+      content: '';
+      position: absolute;
+      background: rgba(236, 235, 230, 0.45);
+    }
+    .cursor-ring::before {
+      width: 6px;
+      height: 1px;
+      left: -4px;
+    }
+    .cursor-ring::after {
+      width: 1px;
+      height: 6px;
+      top: -4px;
+    }
+    .cursor-ring.active {
+      width: 54px;
+      height: 54px;
+      border-color: var(--fg-milk);
+      background: rgba(236, 235, 230, 0.06);
+    }
+    @media (pointer: coarse), (max-width: 900px) {
+      .cursor-dot, .cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================
+       TYPOGRAPHY & LAYOUT UTILITIES
+       ========================================== */
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+    }
+
+    .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mono-tag .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--fg-milk);
+      display: inline-block;
+      animation: pulseDot 2.2s infinite ease-in-out;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.25; transform: scale(0.75); }
+    }
+
+    .section-frame {
+      border-top: 1px solid var(--line);
+      padding: 104px 0;
+      position: relative;
+    }
+    @media (max-width: 768px) {
+      .section-frame {
+        padding: 68px 0;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.3vw, 56px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      max-width: 820px;
+    }
+    .section-sub {
+      color: var(--fg-muted);
+      font-size: 14px;
+      max-width: 420px;
+      line-height: 1.6;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 26px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--fg-milk);
+      transition: all 0.28s var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+      background: transparent;
+      color: var(--fg-milk);
+    }
+    .btn-primary {
+      background: var(--fg-milk);
+      color: var(--bg-void);
+      border-color: var(--fg-milk);
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--fg-milk);
+      box-shadow: 0 0 28px rgba(236, 235, 230, 0.14);
+    }
+    .btn-ghost {
+      background: rgba(13, 13, 13, 0.72);
+      border-color: var(--line-strong);
+      color: var(--fg-milk);
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover {
+      border-color: var(--fg-milk);
+      background: var(--fg-milk);
+      color: var(--bg-void);
+    }
+
+    /* ==========================================
+       HEADER / NAVIGATION
+       ========================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(5, 5, 5, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-bar {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand-logo {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--fg-milk);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+    }
+    .brand-mark {
+      width: 12px;
+      height: 12px;
+      border: 1px solid var(--fg-milk);
+      display: inline-block;
+      position: relative;
+    }
+    .brand-mark::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      background: var(--fg-milk);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--fg-milk);
+    }
+
+    .nav-cta-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-tg-link {
+      padding: 9px 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      border: 1px solid var(--line-strong);
+      color: var(--fg-milk);
+      text-decoration: none;
+      background: rgba(13, 13, 13, 0.8);
+      transition: all 0.25s ease;
+    }
+    .nav-tg-link:hover {
+      background: var(--fg-milk);
+      color: var(--bg-void);
+    }
+
+    .burger-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--fg-milk);
+      padding: 8px 11px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    @media (max-width: 1040px) {
+      .nav-links {
+        display: none;
+      }
+      .burger-btn {
+        display: inline-flex;
+      }
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 8, 8, 0.97);
+      padding: 20px 28px;
+    }
+    .mobile-menu.open {
+      display: block;
+    }
+    .mobile-menu a {
+      display: block;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-milk);
+      text-decoration: none;
+    }
+
+    /* ==========================================
+       HERO SECTION + INTERACTIVE 3D ARTIFACT
+       ========================================== */
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      padding: 64px 0 84px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-status-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      background: rgba(13, 13, 13, 0.72);
+      backdrop-filter: blur(6px);
+      margin-bottom: 28px;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5.6vw, 78px);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+    .hero-h1 span.outline-word {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(236, 235, 230, 0.72);
+    }
+
+    .hero-lead {
+      font-size: clamp(15px, 1.25vw, 18px);
+      color: var(--fg-muted);
+      max-width: 600px;
+      margin-bottom: 36px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(13, 13, 13, 0.55);
+      backdrop-filter: blur(6px);
+    }
+    .metric-cell {
+      padding: 18px 16px;
+      border-right: 1px solid var(--line);
+    }
+    .metric-cell:last-child {
+      border-right: none;
+    }
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.4vw, 32px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--fg-milk);
+    }
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--fg-muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* 3D Container */
+    .hero-3d-frame {
+      border: 1px solid var(--line);
+      background: rgba(13, 13, 13, 0.62);
+      backdrop-filter: blur(8px);
+      position: relative;
+      height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .hero-3d-frame {
+        height: 390px;
+      }
+    }
+    .frame-corner-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--fg-muted);
+      text-transform: uppercase;
+      z-index: 2;
+      background: rgba(5, 5, 5, 0.55);
+    }
+    .frame-bottom-bar {
+      border-top: 1px solid var(--line);
+      border-bottom: none;
+    }
+    #three-canvas-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: grab;
+    }
+    #three-canvas-wrap:active {
+      cursor: grabbing;
+    }
+
+    /* Ticker Tape */
+    .ticker-wrap {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(13, 13, 13, 0.84);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 13px 0;
+    }
+    .ticker-track {
+      display: inline-block;
+      animation: marquee 32s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+    .ticker-track span {
+      margin: 0 26px;
+      color: var(--fg-milk);
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================
+       SERVICES ARCHITECTURE GRID
+       ========================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      background: rgba(13, 13, 13, 0.72);
+      backdrop-filter: blur(8px);
+    }
+    @media (max-width: 980px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .service-card {
+      padding: 38px 32px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.35s ease;
+      position: relative;
+    }
+    .service-card:last-child {
+      border-right: none;
+    }
+    @media (max-width: 980px) {
+      .service-card {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .service-card:last-child {
+        border-bottom: none;
+      }
+    }
+    .service-card:hover {
+      background: rgba(236, 235, 230, 0.035);
+    }
+    .service-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--fg-muted);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .service-desc {
+      color: var(--fg-muted);
+      font-size: 14px;
+      margin-bottom: 26px;
+      line-height: 1.65;
+    }
+    .service-specs {
+      list-style: none;
+      border-top: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .service-specs li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-milk);
+      letter-spacing: 0.06em;
+      display: flex;
+      justify-content: space-between;
+    }
+    .service-specs li span {
+      color: var(--fg-muted);
+    }
+    .service-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+    }
+    .service-price {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* ==========================================
+       2. LIVE SANDBOX // INTERACTIVE DEMO LAB
+       ========================================== */
+    .sandbox-shell {
+      border: 1px solid var(--line-strong);
+      background: rgba(13, 13, 13, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .sandbox-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 5, 5, 0.85);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .sandbox-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 780px) {
+      .sandbox-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+    .sandbox-tab-btn {
+      padding: 18px 20px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--line);
+      color: var(--fg-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: left;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sandbox-tab-btn:last-child {
+      border-right: none;
+    }
+    @media (max-width: 780px) {
+      .sandbox-tab-btn {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+    .sandbox-tab-btn:hover {
+      color: var(--fg-milk);
+      background: rgba(236, 235, 230, 0.04);
+    }
+    .sandbox-tab-btn.active {
+      background: var(--fg-milk);
+      color: var(--bg-void);
+      font-weight: 600;
+    }
+    .sandbox-panel {
+      display: none;
+      padding: 32px;
+      animation: fadeSlideIn 0.38s var(--ease-out-expo);
+    }
+    @media (max-width: 640px) {
+      .sandbox-panel {
+        padding: 18px;
+      }
+    }
+    .sandbox-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- TAB 01: WEB & UI MINI LANDING PREVIEW --- */
+    .demo-web-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+    }
+    @media (max-width: 960px) {
+      .demo-web-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .mini-browser {
+      border: 1px solid var(--line-strong);
+      background: #080808;
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+      overflow: hidden;
+    }
+    .mini-browser.theme-editorial {
+      background: #ECEBE6;
+      color: #050505;
+    }
+    .mini-browser.theme-cyber {
+      background: #070A0D;
+      color: #ECEBE6;
+      box-shadow: inset 0 0 60px rgba(236, 235, 230, 0.05);
+    }
+    .mini-browser-bar {
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(142, 141, 136, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .theme-switch-group {
+      display: flex;
+      gap: 6px;
+    }
+    .mini-mode-btn {
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(142, 141, 136, 0.45);
+      background: transparent;
+      color: inherit;
+      transition: all 0.2s ease;
+    }
+    .mini-mode-btn.active {
+      background: currentColor;
+    }
+    .mini-mode-btn.active span {
+      filter: invert(1);
+    }
+
+    .mini-viewport {
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 680px) {
+      .mini-viewport {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+    }
+    .mini-product-card {
+      border: 1px solid rgba(142, 141, 136, 0.35);
+      padding: 20px;
+      position: relative;
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+    }
+    .mini-product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+    .mini-product-visual {
+      height: 150px;
+      border: 1px solid rgba(142, 141, 136, 0.25);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(142, 141, 136, 0.06),
+        rgba(142, 141, 136, 0.06) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    }
+    .mini-architect-shape {
+      width: 74px;
+      height: 74px;
+      border: 1px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform 0.55s var(--ease-out-expo), border-radius 0.45s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-product-card:hover .mini-architect-shape {
+      transform: rotate(135deg) scale(1.12);
+    }
+    .mini-architect-shape::after {
+      content: '';
+      width: 28px;
+      height: 28px;
+      border: 1px solid currentColor;
+    }
+
+    .mini-tier-pills {
+      display: flex;
+      gap: 6px;
+      margin: 12px 0 16px;
+    }
+    .mini-tier-pill {
+      flex: 1;
+      padding: 6px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      border: 1px solid rgba(142, 141, 136, 0.4);
+      background: transparent;
+      color: inherit;
+      text-transform: uppercase;
+    }
+    .mini-tier-pill.selected {
+      border-color: currentColor;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .mini-lead-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mini-lead-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+    .mini-input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid rgba(142, 141, 136, 0.45);
+      background: transparent;
+      color: inherit;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      outline: none;
+    }
+    .mini-submit-btn {
+      padding: 12px 16px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+    .mini-submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .demo-telemetry-box {
+      border: 1px solid var(--line);
+      background: #070707;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .telemetry-log {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+    .telemetry-entry {
+      padding: 7px 10px;
+      border-left: 2px solid var(--fg-milk);
+      background: rgba(236, 235, 230, 0.04);
+      color: var(--fg-milk);
+    }
+
+    /* --- TAB 02: TELEGRAM BOT SIMULATOR --- */
+    .demo-tg-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+    @media (max-width: 960px) {
+      .demo-tg-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .tg-simulator {
+      border: 1px solid var(--line-strong);
+      background: #080808;
+      display: flex;
+      flex-direction: column;
+      height: 460px;
+    }
+    .tg-header {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #0D0D0D;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tg-bot-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .tg-avatar {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--fg-milk);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .tg-messages {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tg-msg {
+      max-width: 86%;
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.55;
+      animation: fadeSlideIn 0.25s ease;
+    }
+    .tg-msg.bot {
+      align-self: flex-start;
+      background: #101010;
+      color: var(--fg-milk);
+    }
+    .tg-msg.user {
+      align-self: flex-end;
+      background: var(--fg-milk);
+      color: var(--bg-void);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .tg-inline-kb {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .tg-inline-kb.single-col {
+      grid-template-columns: 1fr;
+    }
+    .tg-kb-btn {
+      padding: 9px 10px;
+      background: rgba(236, 235, 230, 0.07);
+      border: 1px solid var(--line-strong);
+      color: var(--fg-milk);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .tg-kb-btn:hover {
+      background: var(--fg-milk);
+      color: var(--bg-void);
+    }
+
+    /* --- TAB 03: AI MANAGER 24/7 TERMINAL --- */
+    .demo-ai-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+    }
+    @media (max-width: 960px) {
+      .demo-ai-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .ai-terminal {
+      border: 1px solid var(--line-strong);
+      background: #070707;
+      display: flex;
+      flex-direction: column;
+      height: 460px;
+    }
+    .ai-chat-feed {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13px;
+    }
+    .ai-msg-row {
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      line-height: 1.6;
+    }
+    .ai-msg-row.agent {
+      background: #0E0E0E;
+      border-left: 2px solid var(--fg-milk);
+    }
+    .ai-msg-row.client {
+      background: rgba(236, 235, 230, 0.09);
+      align-self: flex-end;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .ai-prompts-bar {
+      padding: 12px 14px;
+      border-top: 1px solid var(--line);
+      background: #0B0B0B;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ai-prompt-chip {
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--fg-milk);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .ai-prompt-chip:hover {
+      background: var(--fg-milk);
+      color: var(--bg-void);
+    }
+
+    .crm-status-card {
+      border: 1px solid var(--line);
+      background: #080808;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .crm-badge {
+      padding: 10px 12px;
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(236, 235, 230, 0.04);
+    }
+    .crm-badge.qualified {
+      background: var(--fg-milk);
+      color: var(--bg-void);
+      font-weight: 600;
+    }
+    .crm-fields {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+    .crm-fields li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .crm-fields li span:first-child {
+      color: var(--fg-muted);
+    }
+
+    .sandbox-cta-bar {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ==========================================
+       CASE STUDIES / ARCHITECTURE ARCHIVE
+       ========================================== */
+    .cases-list {
+      border-top: 1px solid var(--line);
+    }
+    .case-row {
+      display: grid;
+      grid-template-columns: 0.5fr 1.4fr 1.2fr 0.9fr;
+      gap: 24px;
+      padding: 32px 20px;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+      background: rgba(13, 13, 13, 0.5);
+      transition: background 0.28s ease, padding-left 0.28s var(--ease-out-expo);
+    }
+    .case-row:hover {
+      background: rgba(236, 235, 230, 0.05);
+      padding-left: 30px;
+    }
+    @media (max-width: 900px) {
+      .case-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 24px 14px;
+      }
+    }
+    .case-idx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg-muted);
+      letter-spacing: 0.14em;
+    }
+    .case-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .case-desc {
+      font-size: 13px;
+      color: var(--fg-muted);
+    }
+    .case-kpi {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-align: right;
+      color: var(--fg-milk);
+    }
+    @media (max-width: 900px) {
+      .case-kpi {
+        text-align: left;
+      }
+    }
+
+    /* ==========================================
+       INTERACTIVE COST & TIMELINE CALCULATOR
+       ========================================== */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      border: 1px solid var(--line);
+      background: rgba(13, 13, 13, 0.8);
+      backdrop-filter: blur(10px);
+    }
+    @media (max-width: 960px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .calc-controls {
+      padding: 36px;
+      border-right: 1px solid var(--line);
+    }
+    @media (max-width: 960px) {
+      .calc-controls {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 22px;
+      }
+    }
+    .calc-step-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--fg-muted);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .calc-options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 680px) {
+      .calc-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .calc-opt-btn {
+      padding: 15px 14px;
+      border: 1px solid var(--line);
+      background: rgba(5, 5, 5, 0.65);
+      color: var(--fg-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: left;
+      transition: all 0.22s ease;
+    }
+    .calc-opt-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--fg-milk);
+    }
+    .calc-opt-btn.selected {
+      background: var(--fg-milk);
+      color: var(--bg-void);
+      border-color: var(--fg-milk);
+      font-weight: 600;
+    }
+
+    .calc-addons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 680px) {
+      .calc-addons-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .calc-check-card {
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+      background: rgba(5, 5, 5, 0.5);
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .calc-check-card.checked {
+      border-color: var(--fg-milk);
+      color: var(--fg-milk);
+      background: rgba(236, 235, 230, 0.08);
+    }
+
+    .calc-summary {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(5, 5, 5, 0.72);
+    }
+    @media (max-width: 640px) {
+      .calc-summary {
+        padding: 22px;
+      }
+    }
+    .calc-total-price {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin: 12px 0 6px;
+    }
+    .calc-eta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg-muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+    }
+
+    /* ==========================================
+       FAQ ACCORDION
+       ========================================== */
+    .faq-wrap {
+      border-top: 1px solid var(--line);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      background: rgba(13, 13, 13, 0.55);
+    }
+    .faq-trigger {
+      width: 100%;
+      padding: 24px 20px;
+      background: transparent;
+      border: none;
+      color: var(--fg-milk);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: clamp(16px, 1.6vw, 21px);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+    .faq-icon {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s var(--ease-out-expo);
+    }
+    .faq-body-inner {
+      padding: 0 20px 24px;
+      color: var(--fg-muted);
+      font-size: 14px;
+      max-width: 880px;
+      line-height: 1.7;
+    }
+
+    /* ==========================================
+       ORDER / CONTACT FORM SECTION
+       ========================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      border: 1px solid var(--line-strong);
+      background: rgba(13, 13, 13, 0.85);
+      backdrop-filter: blur(12px);
+    }
+    @media (max-width: 940px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .contact-info-pane {
+      padding: 44px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    @media (max-width: 940px) {
+      .contact-info-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 26px;
+      }
+    }
+    .contact-form-pane {
+      padding: 44px;
+    }
+    @media (max-width: 640px) {
+      .contact-form-pane {
+        padding: 24px;
+      }
+    }
+    .field-group {
+      margin-bottom: 20px;
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      margin-bottom: 8px;
+    }
+    .field-control {
+      width: 100%;
+      padding: 14px 16px;
+      background: #060606;
+      border: 1px solid var(--line-strong);
+      color: var(--fg-milk);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field-control:focus {
+      border-color: var(--fg-milk);
+      box-shadow: 0 0 0 1px var(--fg-milk);
+    }
+    .field-control.flash-highlight {
+      border-color: var(--fg-milk);
+      background: rgba(236, 235, 230, 0.12);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0;
+      background: rgba(5, 5, 5, 0.9);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      color: var(--fg-muted);
+      text-transform: uppercase;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-row a {
+      color: var(--fg-milk);
+      text-decoration: none;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. GENERATIVE REACTIVE FORCE-FIELD BACKGROUND (60 FPS, Z-INDEX: -2) -->
+  <canvas id="reactive-bg" aria-hidden="true"></canvas>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- TACTICAL CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- PRELOADER -->
+  <div id="preloader" role="status" aria-live="polite">
+    <div class="preloader-top">
+      <span>BY8OSHIK // SYSTEM BOOT</span>
+      <span>BUILD v4.8 // AVANT-GARDE EDITION</span>
+    </div>
+    <div class="preloader-center">
+      <div class="preloader-title">
+        <span>INITIALIZING</span>
+        <span id="preloaderPercent">00%</span>
+      </div>
+      <div class="preloader-bar-track">
+        <div class="preloader-bar-fill" id="preloaderBar"></div>
+      </div>
+      <div class="preloader-log" id="preloaderLog">[ OK ] MOUNTING TOPOGRAPHIC FORCE-FIELD &amp; 3D MONOLITH...</div>
+    </div>
+    <div class="preloader-bottom">
+      <span>WEB // TG BOTS // AI AGENTS</span>
+      <span>DIRECT: @BY8OSHIK</span>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand-logo" data-cursor>
+        <span class="brand-mark"></span>
+        <span>BY8OSHIK</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#services" data-cursor>[ 01. УСЛУГИ ]</a></li>
+        <li><a href="#sandbox" data-cursor>[ 02. LIVE ДЕМО ]</a></li>
+        <li><a href="#cases" data-cursor>[ 03. КЕЙСЫ ]</a></li>
+        <li><a href="#calculator" data-cursor>[ 04. СМЕТА ]</a></li>
+        <li><a href="#faq" data-cursor>[ 05. FAQ ]</a></li>
+        <li><a href="#order" data-cursor>[ 06. КОНТАКТ ]</a></li>
+      </ul>
+
+      <div class="nav-cta-wrap">
+        <a href="https://t.me/by8oshik" target="_blank" rel="noopener noreferrer" class="nav-tg-link" data-cursor>
+          TG: @BY8OSHIK ↗
+        </a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Меню" data-cursor>[ МЕНЮ ]</button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="#services" class="mob-link">01 // АРХИТЕКТУРА УСЛУГ</a>
+      <a href="#sandbox" class="mob-link">02 // ДЕМО-ЛАБОРАТОРИЯ (LIVE)</a>
+      <a href="#cases" class="mob-link">03 // РЕЗУЛЬТАТЫ И КЕЙСЫ</a>
+      <a href="#calculator" class="mob-link">04 // КАЛЬКУЛЯТОР СТОИМОСТИ</a>
+      <a href="#faq" class="mob-link">05 // БАЗА ОТВЕТОВ (FAQ)</a>
+      <a href="#order" class="mob-link">06 // ЗАПУСТИТЬ ПРОЕКТ</a>
+      <a href="https://t.me/by8oshik" target="_blank" rel="noopener noreferrer">ПРЯМАЯ СВЯЗЬ: @BY8OSHIK ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ==========================================
+         HERO SECTION + 3D MONOLITH
+         ========================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-status-bar">
+            <span class="mono-tag"><span class="dot"></span> СВОБОДЕН ДЛЯ 2 ПРОЕКТОВ В ЭТОМ МЕСЯЦЕ</span>
+          </div>
+
+          <h1 class="hero-h1">
+            ЦИФРОВАЯ <br />
+            <span class="outline-word">АРХИТЕКТУРА</span> <br />
+            ДЛЯ БИЗНЕСА
+          </h1>
+
+          <p class="hero-lead">
+            Проектирую высококонверсионные сайты, автономных Telegram-ботов с эквайрингом и умных ИИ-менеджеров 24/7. Строгий инженерный код, эстетика тёмного авангарда и измеримая окупаемость.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#sandbox" class="btn btn-primary" data-cursor>[ ТЕСТИРОВАТЬ LIVE-ДЕМО ]</a>
+            <a href="https://t.me/by8oshik" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-cursor>НАПИСАТЬ @BY8OSHIK ↗</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-cell">
+              <div class="metric-val">+38–74%</div>
+              <div class="metric-label">РОСТ КОНВЕРСИИ В ЗАЯВКУ</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val">24 / 7</div>
+              <div class="metric-label">АВТОНОМНЫЕ ПРОДАЖИ БОТОМ И ИИ</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val">5–14 ДН.</div>
+              <div class="metric-label">СРОК ЗАПУСКА ПОД КЛЮЧ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE 3D ARTIFACT -->
+        <div class="hero-3d-frame">
+          <div class="frame-corner-bar">
+            <span>ARTIFACT // ICOSAHEDRON CORE</span>
+            <span id="coordsReadout">DRAG TO ROTATE [3D]</span>
+          </div>
+
+          <div id="three-canvas-wrap" aria-label="Интерактивная 3D фигура"></div>
+
+          <div class="frame-corner-bar frame-bottom-bar">
+            <span>FPS: 60 // WEBGL RENDER</span>
+            <span>NODE: @BY8OSHIK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER MARQUEE -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track">
+        <span>[ ПРЕМИАЛЬНЫЕ САЙТЫ И ЛЕНДИНГИ ]</span> //
+        <span>[ TELEGRAM MINI APPS &amp; БОТЫ С ОПЛАТОЙ ]</span> //
+        <span>[ ИИ-АССИСТЕНТЫ И КВАЛИФИКАЦИЯ ЛИДОВ 24/7 ]</span> //
+        <span>[ ИНТЕГРАЦИЯ С CRM И СБП ]</span> //
+        <span>[ DIRECT: @BY8OSHIK ]</span> //
+        <span>[ ПРЕМИАЛЬНЫЕ САЙТЫ И ЛЕНДИНГИ ]</span> //
+        <span>[ TELEGRAM MINI APPS &amp; БОТЫ С ОПЛАТОЙ ]</span> //
+        <span>[ ИИ-АССИСТЕНТЫ И КВАЛИФИКАЦИЯ ЛИДОВ 24/7 ]</span> //
+        <span>[ ИНТЕГРАЦИЯ С CRM И СБП ]</span> //
+        <span>[ DIRECT: @BY8OSHIK ]</span> //
+      </div>
+    </div>
+
+    <!-- ==========================================
+         01. SERVICES ARCHITECTURE
+         ========================================== -->
+    <section id="services" class="section-frame">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="mono-tag">[ 01 // МАТРИЦА РЕШЕНИЙ ]</span>
+            <h2 class="section-title" style="margin-top:12px;">ТРИ ВЕКТОРА ЦИФРОВОГО ДОМИНИРОВАНИЯ</h2>
+          </div>
+          <p class="section-sub">
+            Каждая система создаётся под конкретную бизнес-метрику: захват трафика, мгновенная оплата внутри мессенджера или полная замена первой линии отдела продаж.
+          </p>
+        </div>
+
+        <div class="services-grid reveal">
+          <!-- Service 01 -->
+          <article class="service-card">
+            <div>
+              <div class="service-num">
+                <span>[ MODULE 01 ]</span>
+                <span>WEB / UI / 3D</span>
+              </div>
+              <h3 class="service-title">ПРЕМИАЛЬНЫЕ САЙТЫ И ВЕБ-СИСТЕМЫ</h3>
+              <p class="service-desc">
+                Авторские лендинги, корпоративные порталы и интернет-витрины с безупречной скоростью, микро-анимациями и сценарием прогрева до заявки.
+              </p>
+              <ul class="service-specs">
+                <li>АДАПТИВ И СКОРОСТЬ <span>95–100 LIGHTHOUSE</span></li>
+                <li>ИНТЕРАКТИВ / WEBGL <span>CUSTOM UI / UX</span></li>
+                <li>ЗАХВАТ ЛИДОВ <span>ПРЯМО В TELEGRAM / CRM</span></li>
+                <li>SEO-АРХИТЕКТУРА <span>SCHEMA + OPENGRAPH</span></li>
+              </ul>
+            </div>
+            <div class="service-price-row">
+              <span class="service-price">ОТ 35 000 ₽</span>
+              <button class="btn btn-ghost" style="padding:10px 16px;" onclick="selectServiceAndScroll('Премиальный сайт и конверсия')" data-cursor>[ ЗАКАЗАТЬ ]</button>
+            </div>
+          </article>
+
+          <!-- Service 02 -->
+          <article class="service-card">
+            <div>
+              <div class="service-num">
+                <span>[ MODULE 02 ]</span>
+                <span>TELEGRAM / WEBAPP</span>
+              </div>
+              <h3 class="service-title">TELEGRAM-БОТЫ И MINI APPS</h3>
+              <p class="service-desc">
+                Автоматизация записи на услуги, каталоги товаров, приём оплаты по СБП и картам, закрытые клубы по подписке, автоворонки и личные кабинеты.
+              </p>
+              <ul class="service-specs">
+                <li>ЭКВАЙРИНГ И СБП <span>ЮKASSA / Т-БАНК / CRYPTO</span></li>
+                <li>АДМИН-ПАНЕЛЬ <span>РАССЫЛКИ И АНАЛИТИКА</span></li>
+                <li>MINI APPS (TMA) <span>ПОЛНОЦЕННЫЙ UI ВНУТРИ ТГ</span></li>
+                <li>ОТКАЗОУСТОЙЧИВОСТЬ <span>DOCKER / VPS 24/7</span></li>
+              </ul>
+            </div>
+            <div class="service-price-row">
+              <span class="service-price">ОТ 25 000 ₽</span>
+              <button class="btn btn-ghost" style="padding:10px 16px;" onclick="selectServiceAndScroll('Telegram-бот для бизнеса')" data-cursor>[ ЗАКАЗАТЬ ]</button>
+            </div>
+          </article>
+
+          <!-- Service 03 -->
+          <article class="service-card">
+            <div>
+              <div class="service-num">
+                <span>[ MODULE 03 ]</span>
+                <span>LLM / RAG / CRM</span>
+              </div>
+              <h3 class="service-title">ИИ-МЕНЕДЖЕРЫ И НЕЙРО-АГЕНТЫ 24/7</h3>
+              <p class="service-desc">
+                Умный ИИ-консультант, обученный на вашей базе знаний и прайсе. Отвечает за 3 секунды на сайте, в Telegram, Avito или WhatsApp и передаёт горячего лида.
+              </p>
+              <ul class="service-specs">
+                <li>ОБУЧЕНИЕ НА ДАННЫХ <span>ПРАЙСЫ, PDF, РЕГЛАМЕНТЫ</span></li>
+                <li>СКОРОСТЬ ОТВЕТА <span>&lt; 3 СЕКУНД НОЧЬЮ И ДНЁМ</span></li>
+                <li>КВАЛИФИКАЦИЯ ЛИДА <span>СБОР БЮДЖЕТА И КОНТАКТА</span></li>
+                <li>СИНХРОНИЗАЦИЯ <span>AMOCRM / BITRIX24 / TG</span></li>
+              </ul>
+            </div>
+            <div class="service-price-row">
+              <span class="service-price">ОТ 40 000 ₽</span>
+              <button class="btn btn-ghost" style="padding:10px 16px;" onclick="selectServiceAndScroll('ИИ-менеджер 24/7')" data-cursor>[ ЗАКАЗАТЬ ]</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         02. LIVE SANDBOX // INTERACTIVE DEMO LAB
+         ========================================== -->
+    <section id="sandbox" class="section-frame">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="mono-tag"><span class="dot"></span> [ ДЕМО-ЛАБОРАТОРИЯ // LIVE SANDBOX ]</span>
+            <h2 class="section-title" style="margin-top:12px;">ПОПРОБУЙ ПРЯМО СЕЙЧАС</h2>
+          </div>
+          <p class="section-sub">
+            Никаких абстрактных обещаний. Переключайте вкладки ниже и протестируйте вживую механику конверсионного интерфейса, Telegram-бота с оплатой и ИИ-менеджера.
+          </p>
+        </div>
+
+        <div class="sandbox-shell reveal">
+          <div class="sandbox-topbar">
+            <span class="mono-tag">INTERACTIVE RUNTIME // SANDBOX ENVIRONMENT v2.4</span>
+            <span class="mono-tag">STATUS: LIVE SIMULATION</span>
+          </div>
+
+          <!-- TABS SWITCHER -->
+          <div class="sandbox-tabs" role="tablist">
+            <button class="sandbox-tab-btn active" role="tab" aria-selected="true" data-sandbox-tab="web" data-cursor>
+              <span>[ 01. САЙТ И UI ]</span>
+              <span>●</span>
+            </button>
+            <button class="sandbox-tab-btn" role="tab" aria-selected="false" data-sandbox-tab="bot" data-cursor>
+              <span>[ 02. TELEGRAM-БОТ ]</span>
+              <span>○</span>
+            </button>
+            <button class="sandbox-tab-btn" role="tab" aria-selected="false" data-sandbox-tab="ai" data-cursor>
+              <span>[ 03. ИИ-АССИСТЕНТ ]</span>
+              <span>○</span>
+            </button>
+          </div>
+
+          <!-- ==========================================
+               TAB 01: PREMIUM WEBSITE & CONVERSION DEMO
+               ========================================== -->
+          <div class="sandbox-panel active" id="sandbox-web" role="tabpanel">
+            <div class="demo-web-layout">
+              <!-- Interactive Mini Landing Window -->
+              <div class="mini-browser" id="miniBrowser">
+                <div class="mini-browser-bar">
+                  <span>PREVIEW://CLIENT-BUSINESS.COM</span>
+                  <div class="theme-switch-group">
+                    <button type="button" class="mini-mode-btn active" data-theme-mode="dark" data-cursor><span>NOIR</span></button>
+                    <button type="button" class="mini-mode-btn" data-theme-mode="editorial" data-cursor><span>MILK</span></button>
+                    <button type="button" class="mini-mode-btn" data-theme-mode="cyber" data-cursor><span>CHROME</span></button>
+                  </div>
+                </div>
+
+                <div class="mini-viewport">
+                  <!-- Animated Interactive Product/Service Card -->
+                  <div class="mini-product-card" id="miniProductCard">
+                    <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;margin-bottom:10px;opacity:0.75;">
+                      <span>ITEM // 001</span>
+                      <span id="miniStockBadge">В НАЛИЧИИ • БЫСТРЫЙ СТАРТ</span>
+                    </div>
+                    <div class="mini-product-visual">
+                      <div class="mini-architect-shape" id="miniShape"></div>
+                    </div>
+                    <div style="font-family:var(--font-display);font-weight:600;font-size:17px;text-transform:uppercase;" id="miniTierTitle">
+                      ПАКЕТ «БИЗНЕС ФЛАГМАН»
+                    </div>
+                    <div class="mini-tier-pills">
+                      <button type="button" class="mini-tier-pill" data-tier="START" data-price="49 000 ₽" data-cursor>START</button>
+                      <button type="button" class="mini-tier-pill selected" data-tier="PRO" data-price="89 000 ₽" data-cursor>PRO</button>
+                      <button type="button" class="mini-tier-pill" data-tier="VIP" data-price="145 000 ₽" data-cursor>VIP</button>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;font-family:var(--font-mono);">
+                      <span style="font-size:10px;opacity:0.7;">СТОИМОСТЬ:</span>
+                      <span style="font-size:18px;font-weight:600;" id="miniTierPrice">89 000 ₽</span>
+                    </div>
+                  </div>
+
+                  <!-- Instant Lead Capture Block -->
+                  <div class="mini-lead-box">
+                    <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;opacity:0.7;">[ МГНОВЕННЫЙ ЗАХВАТ ЛИДА ]</span>
+                    <div class="mini-lead-title">БРОНЬ УСЛУГИ В 1 КЛИК БЕЗ ПЕРЕЗАГРУЗКИ</div>
+                    <p style="font-size:12px;opacity:0.78;line-height:1.5;">
+                      Переключите тему сверху, выберите тариф слева и протестируйте отправку лида:
+                    </p>
+                    <input type="text" id="miniLeadInput" class="mini-input" placeholder="Ваш телефон или @telegram" value="@client_ceo" />
+                    <button type="button" id="miniCaptureBtn" class="mini-submit-btn" data-cursor>
+                      [ ПОЛУЧИТЬ РАСЧЁТ ЗА 30 СЕК ]
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real-time Conversion Telemetry -->
+              <div class="demo-telemetry-box">
+                <div>
+                  <span class="mono-tag">[ ТЕЛЕМЕТРИЯ КОНВЕРСИИ В РЕАЛЬНОМ ВРЕМЕНИ ]</span>
+                  <h4 style="font-family:var(--font-display);font-size:20px;margin:10px 0 8px;text-transform:uppercase;">КАК ЭТО УВЕЛИЧИВАЕТ ПРОДАЖИ</h4>
+                  <p style="font-size:13px;color:var(--fg-muted);line-height:1.55;">
+                    Клиент взаимодействует с продуктом без трения: мгновенный расчёт тарифа, тактильный UI-отклик и отправка уведомления вам в Telegram за 0.2 сек.
+                  </p>
+                </div>
+
+                <div class="telemetry-log" id="webTelemetryLog">
+                  <div class="telemetry-entry">[SYS] UI-РЕНДЕР ЗАГРУЖЕН (0.4s LCP)</div>
+                  <div class="telemetry-entry">[ACTIVE] ВЫБРАН ТАРИФ PRO — 89 000 ₽</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sandbox-cta-bar">
+              <span class="mono-tag">ВЫБРАННЫЙ МОДУЛЬ: 01 // ПРЕМИАЛЬНЫЙ САЙТ И ВЫСОКАЯ КОНВЕРСИЯ</span>
+              <button type="button" class="btn btn-primary" onclick="selectServiceAndScroll('Премиальный сайт и конверсия')" data-cursor>
+                [ ХОЧУ ТАКОЕ ЖЕ РЕШЕНИЕ ]
+              </button>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               TAB 02: TELEGRAM BOT FOR BUSINESS DEMO
+               ========================================== -->
+          <div class="sandbox-panel" id="sandbox-bot" role="tabpanel">
+            <div class="demo-tg-layout">
+              <!-- Telegram Dark Interface Simulator -->
+              <div class="tg-simulator">
+                <div class="tg-header">
+                  <div class="tg-bot-info">
+                    <div class="tg-avatar">BOT</div>
+                    <div>
+                      <div style="font-family:var(--font-mono);font-size:12px;font-weight:600;">BUSINESS CONCIERGE BOT</div>
+                      <div style="font-family:var(--font-mono);font-size:10px;color:var(--fg-muted);">bot • онлайн 24/7 • СБП Эквайринг</div>
+                    </div>
+                  </div>
+                  <button type="button" id="tgResetBtn" class="mini-mode-btn" style="color:var(--fg-milk);" data-cursor>[ СБРОС /START ]</button>
+                </div>
+
+                <div class="tg-messages" id="tgMessages">
+                  <!-- Populated dynamically via JS -->
+                </div>
+              </div>
+
+              <!-- Bot Architecture Details -->
+              <div class="demo-telemetry-box">
+                <div>
+                  <span class="mono-tag">[ ЛОГ СЕРВЕРА TELEGRAM BOT API ]</span>
+                  <h4 style="font-family:var(--font-display);font-size:20px;margin:10px 0 8px;text-transform:uppercase;">ВОРОНКА ОТ КЛИКА ДО ЧЕКА СБП</h4>
+                  <p style="font-size:13px;color:var(--fg-muted);line-height:1.55;">
+                    Нажимайте inline-кнопки прямо внутри симулятора слева: пройдите путь вашего клиента от записи на время до мгновенной оплаты по СБП и формирования электронного чека.
+                  </p>
+                </div>
+
+                <div class="telemetry-log" id="tgServerLog">
+                  <div class="telemetry-entry">[WEBHOOK] /start — СЕССИЯ КЛИЕНТА АКТИВНА</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sandbox-cta-bar">
+              <span class="mono-tag">ВЫБРАННЫЙ МОДУЛЬ: 02 // TELEGRAM-БОТ С ЗАПИСЬЮ И ОПЛАТОЙ</span>
+              <button type="button" class="btn btn-primary" onclick="selectServiceAndScroll('Telegram-бот для бизнеса')" data-cursor>
+                [ ХОЧУ ТАКОЕ ЖЕ РЕШЕНИЕ ]
+              </button>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               TAB 03: AI MANAGER 24/7 DEMO
+               ========================================== -->
+          <div class="sandbox-panel" id="sandbox-ai" role="tabpanel">
+            <div class="demo-ai-layout">
+              <!-- Live AI Chat Terminal -->
+              <div class="ai-terminal">
+                <div class="tg-header">
+                  <div class="tg-bot-info">
+                    <div class="tg-avatar">AI</div>
+                    <div>
+                      <div style="font-family:var(--font-mono);font-size:12px;font-weight:600;">NEURAL SALES AGENT v4 // 24/7</div>
+                      <div style="font-family:var(--font-mono);font-size:10px;color:var(--fg-muted);" id="aiTypingState">ГОТОВ К КВАЛИФИКАЦИИ КЛИЕНТА</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ai-chat-feed" id="aiChatFeed">
+                  <div class="ai-msg-row agent">
+                    Здравствуйте! Я автономный ИИ-менеджер компании. Знаю весь прайс, регламенты и свободные слоты. Выберите любой сценарий клиента ниже, чтобы проверить меня в деле:
+                  </div>
+                </div>
+
+                <div class="ai-prompts-bar">
+                  <button type="button" class="ai-prompt-chip" data-ai-scenario="price" data-cursor>«Сколько стоит и какие сроки?»</button>
+                  <button type="button" class="ai-prompt-chip" data-ai-scenario="notz" data-cursor>«Хочу оформить заказ, но нет ТЗ»</button>
+                  <button type="button" class="ai-prompt-chip" data-ai-scenario="objection" data-cursor>«А можно со скидкой или в рассрочку?»</button>
+                  <button type="button" class="ai-prompt-chip" data-ai-scenario="human" data-cursor>«Позови живого менеджера»</button>
+                </div>
+              </div>
+
+              <!-- Real-time CRM Qualification Card -->
+              <div class="crm-status-card">
+                <div>
+                  <span class="mono-tag">[ КАРТОЧКА СДЕЛКИ В CRM / TELEGRAM ]</span>
+                  <div style="margin-top:14px;" class="crm-badge" id="crmStatusBadge">
+                    СТАТУС: ОЖИДАНИЕ ДИАЛОГА...
+                  </div>
+                </div>
+
+                <ul class="crm-fields">
+                  <li><span>ТЕПЛОТА ЛИДА:</span> <span id="crmWarmth">НЕ ОПРЕДЕЛЕНА</span></li>
+                  <li><span>ПОТРЕБНОСТЬ:</span> <span id="crmIntent">—</span></li>
+                  <li><span>ОРИЕНТИР БЮДЖЕТА:</span> <span id="crmBudget">—</span></li>
+                  <li><span>СЛЕДУЮЩИЙ ШАГ:</span> <span id="crmNextStep">АВТО-КВАЛИФИКАЦИЯ</span></li>
+                </ul>
+
+                <p style="font-size:12px;color:var(--fg-muted);line-height:1.5;">
+                  ИИ не просто болтает — он закрывает возражения по скрипту лучших продавцов и пушит готовую карточку лида вам в Telegram или AmoCRM/Bitrix24.
+                </p>
+              </div>
+            </div>
+
+            <div class="sandbox-cta-bar">
+              <span class="mono-tag">ВЫБРАННЫЙ МОДУЛЬ: 03 // АВТОНОМНЫЙ ИИ-МЕНЕДЖЕР 24/7</span>
+              <button type="button" class="btn btn-primary" onclick="selectServiceAndScroll('ИИ-менеджер 24/7')" data-cursor>
+                [ ХОЧУ ТАКОЕ ЖЕ РЕШЕНИЕ ]
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         03. CASE STUDIES / DEPLOYED ARCHITECTURES
+         ========================================== -->
+    <section id="cases" class="section-frame">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="mono-tag">[ 03 // ИЗБРАННЫЕ ВНЕДРЕНИЯ ]</span>
+            <h2 class="section-title" style="margin-top:12px;">АРХИВ РЕЗУЛЬТАТОВ В ЦИФРАХ</h2>
+          </div>
+          <p class="section-sub">
+            Реальные показатели внедрения веб-систем, платёжных Telegram-ботов и нейросетевых продавцов в коммерческих нишах.
+          </p>
+        </div>
+
+        <div class="cases-list reveal">
+          <div class="case-row">
+            <div class="case-idx">CASE // 01</div>
+            <div class="case-name">СЕТЬ ДЕТЕЙЛИНГ-ЦЕНТРОВ</div>
+            <div class="case-desc">Премиальный тёмный лендинг с интерактивным калькулятором кузова + Telegram-бот записи по слотам.</div>
+            <div class="case-kpi">+62% ЗАЯВОК // ОКУПАЕМОСТЬ 11 ДНЕЙ</div>
+          </div>
+
+          <div class="case-row">
+            <div class="case-idx">CASE // 02</div>
+            <div class="case-name">ЗАКРЫТЫЙ B2B-КЛУБ &amp; АКАДЕМИЯ</div>
+            <div class="case-desc">Telegram-бот с автооплатой по СБП, рекуррентными списаниями, контролем доступа в приватные каналы и аналитикой.</div>
+            <div class="case-kpi">1.8 МЛН ₽ ОБОРОТ В 1-Й МЕСЯЦ // 0 РУТИНЫ</div>
+          </div>
+
+          <div class="case-row">
+            <div class="case-idx">CASE // 03</div>
+            <div class="case-name">ПРОИЗВОДСТВО МЕБЕЛИ НА ЗАКАЗ</div>
+            <div class="case-desc">ИИ-менеджер 24/7 на сайте и в Telegram: расчёт стоимости по размерам клиента, ответы по материалам и передача в AmoCRM.</div>
+            <div class="case-kpi">ОТВЕТ ЗА 4 СЕК // +41% КОНВЕРСИЯ НОЧНОГО ТРАФИКА</div>
+          </div>
+
+          <div class="case-row">
+            <div class="case-idx">CASE // 04</div>
+            <div class="case-name">FASHION &amp; STREETWEAR БРЕНД</div>
+            <div class="case-desc">Telegram Mini App витрина лимитированных дропов с корзиной, СДЭК-интеграцией и моментальным чекаутом.</div>
+            <div class="case-kpi">SOLD OUT ДРОПА ЗА 18 МИНУТ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         04. INTERACTIVE PROJECT CALCULATOR
+         ========================================== -->
+    <section id="calculator" class="section-frame">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="mono-tag">[ 04 // КОНФИГУРАТОР СМЕТЫ ]</span>
+            <h2 class="section-title" style="margin-top:12px;">РАССЧИТАЙТЕ БЮДЖЕТ И СРОКИ</h2>
+          </div>
+          <p class="section-sub">
+            Соберите нужную конфигурацию проекта за 15 секунд и перенесите расчёт напрямую в заявку или в диалог @by8oshik.
+          </p>
+        </div>
+
+        <div class="calc-grid reveal">
+          <div class="calc-controls">
+            <span class="calc-step-label">ШАГ 01 // БАЗОВЫЙ ТИП СИСТЕМЫ</span>
+            <div class="calc-options-grid" id="calcTypeGroup">
+              <button type="button" class="calc-opt-btn selected" data-base-price="35000" data-base-days="7" data-service-name="Премиальный сайт и конверсия" data-cursor>
+                ПРЕМИАЛЬНЫЙ САЙТ<br /><span style="opacity:0.65;">ОТ 35 000 ₽</span>
+              </button>
+              <button type="button" class="calc-opt-btn" data-base-price="25000" data-base-days="5" data-service-name="Telegram-бот для бизнеса" data-cursor>
+                TELEGRAM-БОТ / TMA<br /><span style="opacity:0.65;">ОТ 25 000 ₽</span>
+              </button>
+              <button type="button" class="calc-opt-btn" data-base-price="40000" data-base-days="7" data-service-name="ИИ-менеджер 24/7" data-cursor>
+                ИИ-МЕНЕДЖЕР 24/7<br /><span style="opacity:0.65;">ОТ 40 000 ₽</span>
+              </button>
+            </div>
+
+            <span class="calc-step-label">ШАГ 02 // ДОПОЛНИТЕЛЬНЫЕ МОДУЛИ</span>
+            <div class="calc-addons-grid" id="calcAddonsGroup">
+              <div class="calc-check-card" data-addon-price="12000" data-addon-days="2" data-addon-title="Приём оплат / СБП" data-cursor>
+                <span>[+] ОПЛАТА ПО СБП И КАРТАМ</span>
+                <span>+12 000 ₽</span>
+              </div>
+              <div class="calc-check-card" data-addon-price="15000" data-addon-days="3" data-addon-title="Интеграция с CRM" data-cursor>
+                <span>[+] ИНТЕГРАЦИЯ AMOCRM / BITRIX</span>
+                <span>+15 000 ₽</span>
+              </div>
+              <div class="calc-check-card" data-addon-price="18000" data-addon-days="3" data-addon-title="3D / WebGL и кастом-анимации" data-cursor>
+                <span>[+] 3D-ГРАФИКА И WOW-UI</span>
+                <span>+18 000 ₽</span>
+              </div>
+              <div class="calc-check-card" data-addon-price="10000" data-addon-days="2" data-addon-title="Админ-панель и аналитика" data-cursor>
+                <span>[+] АДМИН-ПАНЕЛЬ УПРАВЛЕНИЯ</span>
+                <span>+10 000 ₽</span>
+              </div>
+            </div>
+
+            <span class="calc-step-label">ШАГ 03 // РЕЖИМ ЗАПУСКА</span>
+            <div class="calc-options-grid" id="calcUrgencyGroup" style="margin-bottom:0;">
+              <button type="button" class="calc-opt-btn selected" data-mult="1" data-label="Стандартный темп" data-cursor>
+                СТАНДАРТНЫЙ<br /><span style="opacity:0.65;">ПЛАНОВЫЙ РЕЛИЗ</span>
+              </button>
+              <button type="button" class="calc-opt-btn" data-mult="1.25" data-label="Ускоренный приоритет" data-cursor>
+                ПРИОРИТЕТ EXPRESS<br /><span style="opacity:0.65;">СРОК В 1.5 РАЗА БЫСТРЕЕ</span>
+              </button>
+              <button type="button" class="calc-opt-btn" data-mult="1.8" data-label="Комплексная экосистема (Сайт + Бот + ИИ)" data-cursor>
+                ЭКОСИСТЕМА 3-В-1<br /><span style="opacity:0.65;">САЙТ + БОТ + ИИ</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div>
+              <span class="mono-tag">[ ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА ]</span>
+              <div class="calc-total-price" id="calcPriceDisplay">35 000 ₽</div>
+              <div class="calc-eta" id="calcDaysDisplay">ОРИЕНТИРОВОЧНЫЙ СРОК: ~7 ДНЕЙ</div>
+              <p style="font-size:13px;color:var(--fg-muted);line-height:1.6;border-top:1px solid var(--line);padding-top:16px;">
+                В стоимость включены: проектирование логики, чистый код без конструкторов, деплой на ваш сервер/домен, тестирование и техническая гарантия.
+              </p>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px;">
+              <button type="button" class="btn btn-primary" id="applyCalcToFormBtn" data-cursor>
+                [ ПЕРЕНЕСТИ РАСЧЁТ В ЗАЯВКУ ]
+              </button>
+              <a href="https://t.me/by8oshik" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="sendCalcTgLink" data-cursor>
+                ОБСУДИТЬ СМЕТУ В TELEGRAM ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         05. FAQ SECTION
+         ========================================== -->
+    <section id="faq" class="section-frame">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="mono-tag">[ 05 // ПРОТОКОЛ И ЧАСТЫЕ ВОПРОСЫ ]</span>
+            <h2 class="section-title" style="margin-top:12px;">ОТВЕТЫ ДО СТАРТА РАБОТ</h2>
+          </div>
+          <p class="section-sub">
+            Прозрачные правила разработки, оплаты, передачи исходного кода и дальнейшей поддержки.
+          </p>
+        </div>
+
+        <div class="faq-wrap reveal">
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" data-cursor>
+              <span>01 // ЧТО ЕСЛИ У МЕНЯ НЕТ ТЕХНИЧЕСКОГО ЗАДАНИЯ (ТЗ)?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                ТЗ не требуется на старте. Достаточно описать вашу нишу и задачу своими словами в форме ниже или в Telegram <strong>@by8oshik</strong>. За 15–20 минут брифинга я сам декомпозирую бизнес-логику, предложу оптимальную архитектуру и зафиксирую этапы, сроки и смету.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" data-cursor>
+              <span>02 // КОМУ ПРИНАДЛЕЖИТ КОД, БОТ И ДОСТУПЫ ПОСЛЕ СДАЧИ?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                100% интеллектуальных прав, исходный код, токены ботов, базы данных и доступы к серверам принадлежат вам. Никакой привязки к закрытым конструкторам с абонентской платой за воздух.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" data-cursor>
+              <span>03 // НЕ БУДЕТ ЛИ ИИ-МЕНЕДЖЕР ВЫДУМЫВАТЬ ЦЕНЫ И ОШИБАТЬСЯ?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                Используется архитектура RAG (Retrieval-Augmented Generation) со строгими системными ограничениями (Guardrails). ИИ опирается исключительно на вашу верифицированную базу знаний и прайс-лист, а при нестандартном запросе мгновенно подключает живого менеджера с кратким резюме диалога.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" data-cursor>
+              <span>04 // КАК ПРОИСХОДИТ ОПЛАТА И КАКИЕ ГАРАНТИИ?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                Работа строится поэтапно (обычно 50% старт / 50% после демонстрации готовой рабочей системы на тестовом стенде). Вы видите промежуточный результат на каждом этапе, а после запуска действует бесплатная гарантийная техподдержка и обучение вашей команды.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         06. ORDER / DIRECT BRIEF FORM
+         ========================================== -->
+    <section id="order" class="section-frame">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="mono-tag"><span class="dot"></span> [ 06 // ИНИЦИАЛИЗАЦИЯ ПРОЕКТА ]</span>
+            <h2 class="section-title" style="margin-top:12px;">ЗАПУСТИМ ВАШ ПРОДУКТ</h2>
+          </div>
+          <p class="section-sub">
+            Оставьте параметры задачи или перейдите сразу в личный диалог Telegram — отвечу лично с конкретным планом реализации.
+          </p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info-pane">
+            <div>
+              <span class="mono-tag">[ ПРЯМОЙ КАНАЛ СВЯЗИ ]</span>
+              <h3 style="font-family:var(--font-display);font-size:clamp(26px,3vw,38px);margin:14px 0;text-transform:uppercase;line-height:1.08;">
+                TELEGRAM:<br />
+                <a href="https://t.me/by8oshik" target="_blank" rel="noopener noreferrer" style="color:var(--fg-milk);text-decoration:underline;" data-cursor>@BY8OSHIK</a>
+              </h3>
+              <p style="font-size:14px;color:var(--fg-muted);line-height:1.65;margin-bottom:24px;">
+                Среднее время ответа в рабочие часы — до 15 минут. Разберём вашу воронку, покажу релевантные примеры и назову точную вилку бюджета сегодня.
+              </p>
+
+              <a href="https://t.me/by8oshik" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;" data-cursor>
+                ОТКРЫТЬ ЧАТ С @BY8OSHIK ↗
+              </a>
+            </div>
+
+            <div style="border-top:1px solid var(--line);padding-top:18px;font-family:var(--font-mono);font-size:11px;color:var(--fg-muted);display:flex;flex-direction:column;gap:8px;">
+              <div>ЛОКАЦИЯ: REMOTE // РАБОТА ПО ВСЕМУ МИРУ</div>
+              <div>СТЕК: NEXT.JS / PYTHON / AIOGRAM / NODE / LLM API</div>
+              <div>СТАТУС: ПРИЁМ ЗАЯВОК ОТКРЫТ</div>
+            </div>
+          </div>
+
+          <form class="contact-form-pane" id="projectOrderForm">
+            <div class="field-group">
+              <label class="field-label" for="clientName">01 // ВАШЕ ИМЯ ИЛИ ПРОЕКТ</label>
+              <input class="field-control" type="text" id="clientName" name="clientName" placeholder="Например: Александр / Студия детейлинга" required />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="clientContact">02 // ВАШ TELEGRAM ИЛИ ТЕЛЕФОН</label>
+              <input class="field-control" type="text" id="clientContact" name="clientContact" placeholder="@username или +7 (999) 000-00-00" required />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="serviceSelect">03 // ТИП РЕШЕНИЯ</label>
+              <select class="field-control" id="serviceSelect" name="serviceSelect">
+                <option value="Премиальный сайт и конверсия">01. Премиальный сайт и конверсия</option>
+                <option value="Telegram-бот для бизнеса">02. Telegram-бот для бизнеса / Mini App</option>
+                <option value="ИИ-менеджер 24/7">03. ИИ-менеджер 24/7 (Автоквалификация и продажи)</option>
+                <option value="Комплексная экосистема (Сайт + Бот + ИИ)">04. Комплексная экосистема (Сайт + Бот + ИИ)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="projectBrief">04 // ЗАДАЧА И ПАРАМЕТРЫ (ОПЦИОНАЛЬНО)</label>
+              <textarea class="field-control" id="projectBrief" name="projectBrief" rows="4" placeholder="Кратко опишите задачу, желаемые сроки или перенесите сюда расчёт из калькулятора..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;" data-cursor>
+              [ СФОРМИРОВАТЬ ЗАЯВКУ И ОТПРАВИТЬ В @BY8OSHIK ]
+            </button>
+
+            <div id="formFeedback" style="display:none;margin-top:14px;padding:12px 14px;border:1px solid var(--fg-milk);font-family:var(--font-mono);font-size:11px;line-height:1.5;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>© <span id="yearNow"></span> BY8OSHIK // DARK AVANT-GARDE DIGITAL ARCHITECTURE</div>
+      <div style="display:flex;gap:22px;flex-wrap:wrap;">
+        <a href="#top" data-cursor>[ НАВЕРХ ↑ ]</a>
+        <a href="#sandbox" data-cursor>[ LIVE SANDBOX ]</a>
+        <a href="https://t.me/by8oshik" target="_blank" rel="noopener noreferrer" data-cursor>[ TELEGRAM: @BY8OSHIK ↗ ]</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       COMPLETE RUNTIME JAVASCRIPT
+       ========================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Set current year
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      /* =========================================================
+         0. PRELOADER BOOT SEQUENCE
+         ========================================================= */
+      const preloader = document.getElementById('preloader');
+      const preloaderBar = document.getElementById('preloaderBar');
+      const preloaderPercent = document.getElementById('preloaderPercent');
+      const preloaderLog = document.getElementById('preloaderLog');
+
+      const bootMessages = [
+        '[ OK ] INITIALIZING TOPOGRAPHIC FORCE-FIELD 60FPS...',
+        '[ OK ] COMPILING WEBGL 3D ARTIFACT...',
+        '[ OK ] MOUNTING LIVE SANDBOX (WEB / BOT / AI)...',
+        '[ READY ] SYSTEM ONLINE // @BY8OSHIK'
+      ];
+
+      let progress = 0;
+      const bootTimer = setInterval(() => {
+        progress += Math.floor(Math.random() * 16) + 9;
+        if (progress >= 100) progress = 100;
+
+        preloaderBar.style.width = progress + '%';
+        preloaderPercent.textContent = String(progress).padStart(2, '0') + '%';
+
+        const msgIndex = Math.min(
+          bootMessages.length - 1,
+          Math.floor((progress / 100) * bootMessages.length)
+        );
+        preloaderLog.textContent = bootMessages[msgIndex];
+
+        if (progress === 100) {
+          clearInterval(bootTimer);
+          setTimeout(() => {
+            preloader.classList.add('hidden');
+          }, 260);
+        }
+      }, 65);
+
+      /* =========================================================
+         1. VERY ANIMATED REACTIVE GENERATIVE BACKGROUND (60 FPS)
+            - Architectural / Topographic Mesh + Glowing Micro-Nodes
+            - Strong Magnetic Distortion around Cursor / Touch
+            - Silver Constellation / Neural Links near Pointer
+            - Expanding Shockwave Ripple on Click / Tap anywhere
+         ========================================================= */
+      const bgCanvas = document.getElementById('reactive-bg');
+      const ctx = bgCanvas.getContext('2d', { alpha: true });
+
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let cols = 0;
+      let rows = 0;
+      let spacing = 56;
+      let nodes = [];
+      let ripples = [];
+
+      const pointer = {
+        x: -9999,
+        y: -9999,
+        tx: -9999,
+        ty: -9999,
+        vx: 0,
+        vy: 0,
+        active: false
+      };
+
+      function initReactiveGrid() {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        bgCanvas.width = Math.floor(vw * dpr);
+        bgCanvas.height = Math.floor(vh * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Mobile density optimization so 60fps stays smooth
+        const isMobile = vw < 768;
+        spacing = isMobile ? 72 : 52;
+
+        cols = Math.ceil(vw / spacing) + 3;
+        rows = Math.ceil(vh / spacing) + 3;
+
+        nodes = [];
+        const offsetX = -spacing;
+        const offsetY = -spacing;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const bx = offsetX + c * spacing;
+            const by = offsetY + r * spacing;
+            nodes.push({
+              bx: bx,
+              by: by,
+              x: bx,
+              y: by,
+              vx: 0,
+              vy: 0,
+              r: r,
+              c: c,
+              phase: (r * 0.45) + (c * 0.35),
+              energy: 0
+            });
+          }
+        }
+      }
+
+      initReactiveGrid();
+      window.addEventListener('resize', initReactiveGrid);
+
+      // Pointer tracking (Mouse + Touch)
+      window.addEventListener('mousemove', (e) => {
+        pointer.tx = e.clientX;
+        pointer.ty = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          pointer.tx = e.touches[0].clientX;
+          pointer.ty = e.touches[0].clientY;
+          pointer.active = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        pointer.active = false;
+        pointer.tx = -9999;
+        pointer.ty = -9999;
+      });
+
+      // Shockwave ripple on click/tap anywhere
+      function spawnShockwave(x, y) {
+        ripples.push({
+          x: x,
+          y: y,
+          radius: 0,
+          maxRadius: Math.max(vw, vh) * 0.95,
+          speed: 13.5,
+          strength: 42,
+          alpha: 0.7
+        });
+        if (ripples.length > 6) ripples.shift();
+      }
+
+      window.addEventListener('mousedown', (e) => {
+        spawnShockwave(e.clientX, e.clientY);
+      }, { passive: true });
+
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          pointer.tx = e.touches[0].clientX;
+          pointer.ty = e.touches[0].clientY;
+          pointer.x = pointer.tx;
+          pointer.y = pointer.ty;
+          pointer.active = true;
+          spawnShockwave(pointer.tx, pointer.ty);
+        }
+      }, { passive: true });
+
+      let timeTick = 0;
+
+      function renderReactiveBackground() {
+        timeTick += 0.016;
+        ctx.clearRect(0, 0, vw, vh);
+
+        // Smooth pointer interpolation
+        if (pointer.active) {
+          if (pointer.x < -5000) {
+            pointer.x = pointer.tx;
+            pointer.y = pointer.ty;
+          }
+          const prevX = pointer.x;
+          const prevY = pointer.y;
+          pointer.x += (pointer.tx - pointer.x) * 0.22;
+          pointer.y += (pointer.ty - pointer.y) * 0.22;
+          pointer.vx = pointer.x - prevX;
+          pointer.vy = pointer.y - prevY;
+        } else {
+          pointer.x += (-9999 - pointer.x) * 0.05;
+          pointer.y += (-9999 - pointer.y) * 0.05;
+        }
+
+        // Update expanding click shockwaves
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.radius += rp.speed;
+          rp.strength *= 0.982;
+          rp.alpha *= 0.974;
+          if (rp.radius > rp.maxRadius || rp.alpha < 0.015) {
+            ripples.splice(i, 1);
+          }
+        }
+
+        const influenceRadius = vw < 768 ? 175 : 265;
+        const influenceSq = influenceRadius * influenceRadius;
+        const nearNodes = [];
+
+        // Update all grid nodes physics
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+
+          // Perpetual hypnotic topographic wave motion
+          const waveX = Math.sin(timeTick * 1.15 + n.by * 0.011 + n.bx * 0.004) * 7.5
+                      + Math.cos(timeTick * 0.7 - n.by * 0.006) * 4.0;
+          const waveY = Math.cos(timeTick * 1.05 + n.bx * 0.011 + n.by * 0.005) * 7.5
+                      + Math.sin(timeTick * 0.8 + n.phase) * 3.5;
+
+          let targetX = n.bx + waveX;
+          let targetY = n.by + waveY;
+          n.energy *= 0.9;
+
+          // Strong magnetic warp + swirl around cursor
+          const dx = targetX - pointer.x;
+          const dy = targetY - pointer.y;
+          const distSq = dx * dx + dy * dy;
+
+          if (distSq < influenceSq && distSq > 0.01) {
+            const dist = Math.sqrt(distSq);
+            const factor = 1 - dist / influenceRadius;
+            const smoothFactor = factor * factor * (3 - 2 * factor);
+
+            // Magnetic radial distortion + subtle vortex twist from cursor velocity
+            const angle = Math.atan2(dy, dx);
+            const push = smoothFactor * 44;
+            const swirl = smoothFactor * 14;
+
+            targetX += Math.cos(angle) * push - Math.sin(angle) * swirl + pointer.vx * smoothFactor * 0.45;
+            targetY += Math.sin(angle) * push + Math.cos(angle) * swirl + pointer.vy * smoothFactor * 0.45;
+
+            n.energy = Math.max(n.energy, smoothFactor);
+            nearNodes.push(n);
+          }
+
+          // Apply click shockwave ripples across entire grid
+          for (let k = 0; k < ripples.length; k++) {
+            const rp = ripples[k];
+            const rdx = targetX - rp.x;
+            const rdy = targetY - rp.y;
+            const rDist = Math.sqrt(rdx * rdx + rdy * rdy);
+            const band = 68;
+            const diff = rDist - rp.radius;
+
+            if (Math.abs(diff) < band && rDist > 0.1) {
+              const waveShape = Math.cos((diff / band) * (Math.PI / 2));
+              const disp = waveShape * rp.strength;
+              targetX += (rdx / rDist) * disp;
+              targetY += (rdy / rDist) * disp;
+              n.energy = Math.min(1, n.energy + Math.abs(waveShape) * rp.alpha * 1.1);
+            }
+          }
+
+          // Spring physics settle
+          n.vx += (targetX - n.x) * 0.18;
+          n.vy += (targetY - n.y) * 0.18;
+          n.vx *= 0.74;
+          n.vy *= 0.74;
+          n.x += n.vx;
+          n.y += n.vy;
+        }
+
+        // Draw Subtle Cursor Force-Field Aura
+        if (pointer.active && pointer.x > -1000) {
+          const grad = ctx.createRadialGradient(
+            pointer.x, pointer.y, 4,
+            pointer.x, pointer.y, influenceRadius * 1.05
+          );
+          grad.addColorStop(0, 'rgba(236, 235, 230, 0.085)');
+          grad.addColorStop(0.5, 'rgba(236, 235, 230, 0.025)');
+          grad.addColorStop(1, 'rgba(236, 235, 230, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(pointer.x, pointer.y, influenceRadius * 1.05, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw Expanding Shockwave Ring Contours
+        for (let k = 0; k < ripples.length; k++) {
+          const rp = ripples[k];
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(236, 235, 230, ${(rp.alpha * 0.32).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // Draw Horizontal Curved Topographic Threads
+        ctx.lineWidth = 0.85;
+        for (let r = 0; r < rows; r++) {
+          ctx.beginPath();
+          for (let c = 0; c < cols; c++) {
+            const idx = r * cols + c;
+            const n = nodes[idx];
+            if (c === 0) {
+              ctx.moveTo(n.x, n.y);
+            } else {
+              const prev = nodes[idx - 1];
+              const mx = (prev.x + n.x) * 0.5;
+              const my = (prev.y + n.y) * 0.5;
+              ctx.quadraticCurveTo(prev.x, prev.y, mx, my);
+            }
+          }
+          ctx.strokeStyle = 'rgba(236, 235, 230, 0.135)';
+          ctx.stroke();
+        }
+
+        // Draw Vertical Architectural Threads
+        for (let c = 0; c < cols; c++) {
+          ctx.beginPath();
+          for (let r = 0; r < rows; r++) {
+            const idx = r * cols + c;
+            const n = nodes[idx];
+            if (r === 0) {
+              ctx.moveTo(n.x, n.y);
+            } else {
+              const prev = nodes[(r - 1) * cols + c];
+              const mx = (prev.x + n.x) * 0.5;
+              const my = (prev.y + n.y) * 0.5;
+              ctx.quadraticCurveTo(prev.x, prev.y, mx, my);
+            }
+          }
+          ctx.strokeStyle = 'rgba(236, 235, 230, 0.11)';
+          ctx.stroke();
+        }
+
+        // Draw Neural / Constellation Silver Rays around Cursor
+        if (nearNodes.length > 0) {
+          for (let i = 0; i < nearNodes.length; i++) {
+            const a = nearNodes[i];
+
+            // Direct fine filament to cursor core
+            const cdx = a.x - pointer.x;
+            const cdy = a.y - pointer.y;
+            const cDist = Math.sqrt(cdx * cdx + cdy * cdy);
+            if (cDist < influenceRadius * 0.68) {
+              const alpha = (1 - cDist / (influenceRadius * 0.68)) * 0.34;
+              ctx.beginPath();
+              ctx.moveTo(pointer.x, pointer.y);
+              ctx.lineTo(a.x, a.y);
+              ctx.strokeStyle = `rgba(236, 235, 230, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.75;
+              ctx.stroke();
+            }
+
+            // Cross-constellation links between energized neighbor nodes
+            for (let j = i + 1; j < nearNodes.length; j++) {
+              const b = nearNodes[j];
+              const ndx = a.x - b.x;
+              const ndy = a.y - b.y;
+              const nSq = ndx * ndx + ndy * ndy;
+              const maxLink = spacing * 1.65;
+              if (nSq < maxLink * maxLink) {
+                const linkAlpha = Math.min(a.energy, b.energy) * 0.42;
+                if (linkAlpha > 0.04) {
+                  ctx.beginPath();
+                  ctx.moveTo(a.x, a.y);
+                  ctx.lineTo(b.x, b.y);
+                  ctx.strokeStyle = `rgba(236, 235, 230, ${linkAlpha.toFixed(3)})`;
+                  ctx.lineWidth = 0.8;
+                  ctx.stroke();
+                }
+              }
+            }
+          }
+        }
+
+        // Draw Microscopic Glowing Nodes
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const pulse = (Math.sin(timeTick * 2.1 + n.phase) + 1) * 0.5;
+          const baseAlpha = 0.16 + pulse * 0.12 + n.energy * 0.68;
+          const radius = 1.0 + n.energy * 2.1;
+
+          ctx.fillStyle = `rgba(236, 235, 230, ${Math.min(0.95, baseAlpha).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(renderReactiveBackground);
+      }
+
+      requestAnimationFrame(renderReactiveBackground);
+
+      /* =========================================================
+         2. TACTICAL CUSTOM CURSOR
+         ========================================================= */
+      const cursorDot = document.getElementById('cursorDot');
+      const cursorRing = document.getElementById('cursorRing');
+      let curX = window.innerWidth / 2;
+      let curY = window.innerHeight / 2;
+      let ringX = curX;
+      let ringY = curY;
+
+      if (window.matchMedia('(pointer: fine)').matches) {
+        window.addEventListener('mousemove', (e) => {
+          curX = e.clientX;
+          curY = e.clientY;
+          cursorDot.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
+        }, { passive: true });
+
+        function animateCursorRing() {
+          ringX += (curX - ringX) * 0.2;
+          ringY += (curY - ringY) * 0.2;
+          cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+          requestAnimationFrame(animateCursorRing);
+        }
+        requestAnimationFrame(animateCursorRing);
+
+        document.addEventListener('mouseover', (e) => {
+          if (e.target.closest('a, button, input, select, textarea, [data-cursor]')) {
+            cursorRing.classList.add('active');
+          } else {
+            cursorRing.classList.remove('active');
+          }
+        });
+      }
+
+      /* =========================================================
+         3. INTERACTIVE 3D ARTIFACT (THREE.JS MONOLITH)
+         ========================================================= */
+      const threeWrap = document.getElementById('three-canvas-wrap');
+      const coordsReadout = document.getElementById('coordsReadout');
+
+      if (typeof THREE !== 'undefined' && threeWrap) {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(
+          42,
+          threeWrap.clientWidth / threeWrap.clientHeight,
+          0.1,
+          100
+        );
+        camera.position.z = 5.4;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(threeWrap.clientWidth, threeWrap.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        threeWrap.appendChild(renderer.domElement);
+
+        const artifactGroup = new THREE.Group();
+        scene.add(artifactGroup);
+
+        // Dark graphite inner core
+        const coreGeo = new THREE.IcosahedronGeometry(1.28, 0);
+        const coreMat = new THREE.MeshStandardMaterial({
+          color: 0x0d0d0d,
+          roughness: 0.35,
+          metalness: 0.8,
+          flatShading: true
+        });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        artifactGroup.add(coreMesh);
+
+        // Crisp milk-silver wireframe exoskeleton
+        const wireGeo = new THREE.IcosahedronGeometry(1.62, 1);
+        const wireMat = new THREE.MeshBasicMaterial({
+          color: 0xecebe6,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.34
+        });
+        const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+        artifactGroup.add(wireMesh);
+
+        // Orbital precision rings
+        const ringGeo = new THREE.TorusGeometry(2.05, 0.008, 8, 90);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0xecebe6,
+          transparent: true,
+          opacity: 0.45
+        });
+        const orbitalRing1 = new THREE.Mesh(ringGeo, ringMat);
+        orbitalRing1.rotation.x = Math.PI / 2.6;
+        artifactGroup.add(orbitalRing1);
+
+        const orbitalRing2 = new THREE.Mesh(ringGeo, ringMat);
+        orbitalRing2.rotation.y = Math.PI / 3.1;
+        orbitalRing2.scale.set(0.86, 0.86, 0.86);
+        artifactGroup.add(orbitalRing2);
+
+        // Lighting
+        const dirLight1 = new THREE.DirectionalLight(0xecebe6, 1.4);
+        dirLight1.position.set(4, 5, 4);
+        scene.add(dirLight1);
+
+        const dirLight2 = new THREE.DirectionalLight(0x888888, 0.8);
+        dirLight2.position.set(-4, -3, 2);
+        scene.add(dirLight2);
+
+        const ambLight = new THREE.AmbientLight(0xffffff, 0.35);
+        scene.add(ambLight);
+
+        // Interactive drag rotation
+        let isDragging = false;
+        let prevMouse = { x: 0, y: 0 };
+        let rotVel = { x: 0.003, y: 0.005 };
+
+        threeWrap.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - prevMouse.x;
+          const dy = e.clientY - prevMouse.y;
+          artifactGroup.rotation.y += dx * 0.008;
+          artifactGroup.rotation.x += dy * 0.008;
+          rotVel = { x: dy * 0.0006, y: dx * 0.0006 };
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+
+        threeWrap.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) {
+            isDragging = true;
+            prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          }
+        }, { passive: true });
+        window.addEventListener('touchend', () => { isDragging = false; });
+        threeWrap.addEventListener('touchmove', (e) => {
+          if (!isDragging || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - prevMouse.x;
+          const dy = e.touches[0].clientY - prevMouse.y;
+          artifactGroup.rotation.y += dx * 0.008;
+          artifactGroup.rotation.x += dy * 0.008;
+          prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }, { passive: true });
+
+        function animateThree() {
+          requestAnimationFrame(animateThree);
+          if (!isDragging) {
+            artifactGroup.rotation.x += rotVel.x;
+            artifactGroup.rotation.y += rotVel.y;
+            rotVel.x += (0.0025 - rotVel.x) * 0.03;
+            rotVel.y += (0.0045 - rotVel.y) * 0.03;
+          }
+          wireMesh.rotation.y -= 0.002;
+          orbitalRing1.rotation.z += 0.004;
+          orbitalRing2.rotation.x -= 0.003;
+
+          if (coordsReadout) {
+            const rx = ((artifactGroup.rotation.x * 57.29) % 360).toFixed(0);
+            const ry = ((artifactGroup.rotation.y * 57.29) % 360).toFixed(0);
+            coordsReadout.textContent = `AXIS X:${rx}° Y:${ry}° [DRAG]`;
+          }
+          renderer.render(scene, camera);
+        }
+        animateThree();
+
+        window.addEventListener('resize', () => {
+          if (!threeWrap) return;
+          camera.aspect = threeWrap.clientWidth / threeWrap.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(threeWrap.clientWidth, threeWrap.clientHeight);
+        });
+      }
+
+      /* =========================================================
+         4. LIVE SANDBOX // INTERACTIVE DEMO LAB
+         ========================================================= */
+      // Tab switching
+      const sandboxTabs = document.querySelectorAll('[data-sandbox-tab]');
+      const sandboxPanels = {
+        web: document.getElementById('sandbox-web'),
+        bot: document.getElementById('sandbox-bot'),
+        ai: document.getElementById('sandbox-ai')
+      };
+
+      sandboxTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-sandbox-tab');
+          sandboxTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.querySelector('span:last-child').textContent = active ? '●' : '○';
+          });
+          Object.keys(sandboxPanels).forEach((key) => {
+            sandboxPanels[key].classList.toggle('active', key === target);
+          });
+        });
+      });
+
+      /* --- TAB 01: PREMIUM WEBSITE MINI PREVIEW --- */
+      const miniBrowser = document.getElementById('miniBrowser');
+      const themeBtns = document.querySelectorAll('[data-theme-mode]');
+      const tierPills = document.querySelectorAll('.mini-tier-pill');
+      const miniTierPrice = document.getElementById('miniTierPrice');
+      const miniTierTitle = document.getElementById('miniTierTitle');
+      const miniShape = document.getElementById('miniShape');
+      const miniCaptureBtn = document.getElementById('miniCaptureBtn');
+      const miniLeadInput = document.getElementById('miniLeadInput');
+      const webTelemetryLog = document.getElementById('webTelemetryLog');
+
+      function pushWebLog(text) {
+        const entry = document.createElement('div');
+        entry.className = 'telemetry-entry';
+        const now = new Date().toLocaleTimeString('ru-RU', { hour12: false });
+        entry.textContent = `[${now}] ${text}`;
+        webTelemetryLog.prepend(entry);
+      }
+
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          themeBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const mode = btn.getAttribute('data-theme-mode');
+          miniBrowser.classList.remove('theme-editorial', 'theme-cyber');
+          if (mode === 'editorial') miniBrowser.classList.add('theme-editorial');
+          if (mode === 'cyber') miniBrowser.classList.add('theme-cyber');
+          pushWebLog(`ПЕРЕКЛЮЧЕН ВИЗУАЛЬНЫЙ РЕЖИМ UI -> ${mode.toUpperCase()}`);
+        });
+      });
+
+      tierPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          tierPills.forEach((p) => p.classList.remove('selected'));
+          pill.classList.add('selected');
+          const tier = pill.getAttribute('data-tier');
+          const price = pill.getAttribute('data-price');
+          miniTierPrice.textContent = price;
+          miniTierTitle.textContent = `ПАКЕТ «БИЗНЕС ${tier}»`;
+          miniShape.style.borderRadius = tier === 'VIP' ? '50%' : (tier === 'START' ? '0%' : '18%');
+          miniShape.style.transform = `rotate(${Math.floor(Math.random() * 180) + 45}deg) scale(1.08)`;
+          pushWebLog(`МИКРО-ИНТЕРАКЦИЯ КАРТОЧКИ: ВЫБРАН ПАКЕТ ${tier} (${price})`);
+        });
+      });
+
+      miniCaptureBtn.addEventListener('click', () => {
+        const contactVal = miniLeadInput.value.trim() || '@new_client';
+        const currentPrice = miniTierPrice.textContent;
+        miniCaptureBtn.textContent = '[ ✓ ЛИД ЗАХВАЧЕН ЗА 0.18 СЕК! ]';
+        pushWebLog(`КОНВЕРСИЯ! ЛИД ${contactVal} (${currentPrice}) -> ОТПРАВЛЕН В TELEGRAM ВЛАДЕЛЬЦА`);
+        setTimeout(() => {
+          miniCaptureBtn.textContent = '[ ПОЛУЧИТЬ РАСЧЁТ ЗА 30 СЕК ]';
+        }, 2200);
+      });
+
+      /* --- TAB 02: TELEGRAM BOT SIMULATOR --- */
+      const tgMessages = document.getElementById('tgMessages');
+      const tgServerLog = document.getElementById('tgServerLog');
+      const tgResetBtn = document.getElementById('tgResetBtn');
+
+      function pushTgLog(msg) {
+        const div = document.createElement('div');
+        div.className = 'telemetry-entry';
+        const t = new Date().toLocaleTimeString('ru-RU', { hour12: false });
+        div.textContent = `[${t}] ${msg}`;
+        tgServerLog.prepend(div);
+      }
+
+      function addTgMessage(type, htmlContent, buttons) {
+        const msgEl = document.createElement('div');
+        msgEl.className = `tg-msg ${type}`;
+        msgEl.innerHTML = `<div>${htmlContent}</div>`;
+
+        if (buttons && buttons.length > 0) {
+          const kb = document.createElement('div');
+          kb.className = 'tg-inline-kb' + (buttons.length === 1 ? ' single-col' : '');
+          buttons.forEach((b) => {
+            const btnEl = document.createElement('button');
+            btnEl.type = 'button';
+            btnEl.className = 'tg-kb-btn';
+            btnEl.textContent = b.label;
+            btnEl.addEventListener('click', () => {
+              // Disable clicked keyboard so flow feels authentic
+              kb.querySelectorAll('button').forEach((el) => {
+                el.disabled = true;
+                el.style.opacity = '0.45';
+              });
+              handleTgAction(b.action, b.label);
+            });
+            kb.appendChild(btnEl);
+          });
+          msgEl.appendChild(kb);
+        }
+
+        tgMessages.appendChild(msgEl);
+        tgMessages.scrollTop = tgMessages.scrollHeight;
+      }
+
+      function initTgBotDemo() {
+        tgMessages.innerHTML = '';
+        addTgMessage(
+          'bot',
+          '<strong>Добро пожаловать в консьерж-бот!</strong><br/>Здесь клиент вашего бизнеса записывается на услугу и оплачивает её за 3 клика без участия администратора. Выберите действие:',
+          [
+            { label: '📅 Записаться на услугу', action: 'book_service' },
+            { label: '💎 Прайс и каталог', action: 'show_catalog' }
+          ]
+        );
+      }
+
+      function handleTgAction(action, userLabel) {
+        addTgMessage('user', userLabel);
+        pushTgLog(`CALLBACK_QUERY -> ${action.toUpperCase()}`);
+
+        setTimeout(() => {
+          if (action === 'show_catalog') {
+            addTgMessage(
+              'bot',
+              '<strong>Актуальные позиции:</strong><br/>• Комплекс «Флагман» — 7 500 ₽<br/>• VIP-обслуживание — 14 000 ₽<br/><br/>Хотите забронировать свободное окно?',
+              [{ label: '📅 Записаться на услугу', action: 'book_service' }]
+            );
+          } else if (action === 'book_service') {
+            addTgMessage(
+              'bot',
+              'Отлично! Система проверила календарь CRM. Выберите удобный слот на завтра:',
+              [
+                { label: '🕒 Завтра • 14:00', action: 'slot_14' },
+                { label: '🕕 Завтра • 18:30', action: 'slot_18' }
+              ]
+            );
+          } else if (action === 'slot_14' || action === 'slot_18') {
+            const slotTime = action === 'slot_14' ? '14:00' : '18:30';
+            addTgMessage(
+              'bot',
+              `Слот <strong>Завтра в ${slotTime}</strong> временно закреплён за вами.<br/>К оплате: <strong>7 500 ₽</strong> (предоплата по СБП без комиссии).`,
+              [
+                { label: '⚡ Оплатить по СБП (7 500 ₽)', action: 'pay_sbp_' + slotTime },
+                { label: '🔄 Изменить время', action: 'book_service' }
+              ]
+            );
+          } else if (action.startsWith('pay_sbp_')) {
+            const timeStr = action.replace('pay_sbp_', '');
+            pushTgLog('SBP_PAYMENT_CONFIRMED: +7 500 ₽ -> ЗАПИСЬ В CRM СОЗДАНА');
+            addTgMessage(
+              'bot',
+              `<strong>✅ ОПЛАТА УСПЕШНА // ЧЕК #A-9042</strong><br/>Сумма: 7 500 ₽ (СБП)<br/>Запись подтверждена: <strong>Завтра в ${timeStr}</strong>.<br/><br/>Бот автоматически занёс клиента в CRM и поставил напоминание за 2 часа до визита!`,
+              [{ label: '🔁 Пройти сценарий заново', action: 'restart' }]
+            );
+          } else if (action === 'restart') {
+            initTgBotDemo();
+          }
+        }, 280);
+      }
+
+      tgResetBtn.addEventListener('click', () => {
+        pushTgLog('RESET SESSION -> /start');
+        initTgBotDemo();
+      });
+      initTgBotDemo();
+
+      /* --- TAB 03: AI MANAGER 24/7 TERMINAL --- */
+      const aiChatFeed = document.getElementById('aiChatFeed');
+      const aiPromptChips = document.querySelectorAll('[data-ai-scenario]');
+      const aiTypingState = document.getElementById('aiTypingState');
+      const crmStatusBadge = document.getElementById('crmStatusBadge');
+      const crmWarmth = document.getElementById('crmWarmth');
+      const crmIntent = document.getElementById('crmIntent');
+      const crmBudget = document.getElementById('crmBudget');
+      const crmNextStep = document.getElementById('crmNextStep');
+
+      let aiBusy = false;
+
+      const aiScenarios = {
+        price: {
+          question: 'Сколько стоит и какие сроки?',
+          answer: 'Стоимость зависит от задачи: Telegram-боты — от 25 000 ₽ (5–7 дней), премиальные сайты — от 35 000 ₽ (7–10 дней), внедрение ИИ-менеджера — от 40 000 ₽. Подскажите вашу нишу, и я сразу назову точную смету без скрытых доплат!',
+          warmth: 'ТЁПЛЫЙ (ИНТЕРЕС К ЦЕНЕ)',
+          intent: 'ЗАПРОС СМЕТЫ И СРОКОВ',
+          budget: '35 000 – 90 000 ₽',
+          next: 'УТОЧНЕНИЕ НИШИ -> БРИФ'
+        },
+        notz: {
+          question: 'Хочу оформить заказ, но нет ТЗ',
+          answer: 'Это абсолютно нормально — 80% клиентов приходят без ТЗ! Мы сами проведём короткий созвон или переписку на 15 минут, соберём структуру, предложим прототип и зафиксируем результат в договоре. Оставите ваш @telegram для связи?',
+          warmth: 'ГОРЯЧИЙ (ГОТОВ К ЗАКАЗУ)',
+          intent: 'ЗАПУСК ПРОЕКТА ПОД КЛЮЧ',
+          budget: 'ОТ 45 000 ₽',
+          next: 'ПЕРЕДАЧА КОНТАКТА РУКОВОДИТЕЛЮ'
+        },
+        objection: {
+          question: 'А можно со скидкой или в рассрочку?',
+          answer: 'Мы работаем с комфортной поэтапной оплатой: 50% на старте и 50% только после того, как вы лично протестируете готовую систему. А при заказе связки «Сайт + Бот/ИИ» действует пакетная выгода 15%. Зафиксировать за вами это условие?',
+          warmth: 'ГОРЯЧИЙ (ОБСУЖДЕНИЕ УСЛОВИЙ)',
+          intent: 'СОГЛАСОВАНИЕ ОПЛАТЫ 50/50',
+          budget: 'ПАКЕТНЫЙ (~75 000 ₽)',
+          next: 'ВЫСТАВЛЕНИЕ СЧЁТА / СТАРТ'
+        },
+        human: {
+          question: 'Позови живого менеджера',
+          answer: 'Уже передал сводку нашего диалога ведущему архитектору @by8oshik! Он получил уведомление в Telegram с пометкой [ПРИОРИТЕТ] и подключится к вам в течение нескольких минут.',
+          warmth: 'МАКСИМАЛЬНЫЙ (ЗАПРОС ЭКСПЕРТА)',
+          intent: 'ПРЯМОЙ КОНТАКТ С @BY8OSHIK',
+          budget: 'ИНДИВИДУАЛЬНЫЙ',
+          next: 'PUSH-УВЕДОМЛЕНИЕ В TELEGRAM ОТПРАВЛЕНО'
+        }
+      };
+
+      aiPromptChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (aiBusy) return;
+          const key = chip.getAttribute('data-ai-scenario');
+          const data = aiScenarios[key];
+          if (!data) return;
+
+          aiBusy = true;
+
+          // Client bubble
+          const clientMsg = document.createElement('div');
+          clientMsg.className = 'ai-msg-row client';
+          clientMsg.textContent = data.question;
+          aiChatFeed.appendChild(clientMsg);
+          aiChatFeed.scrollTop = aiChatFeed.scrollHeight;
+
+          // AI character-by-character streaming response
+          aiTypingState.textContent = 'ИИ ПЕЧАТАЕТ ОТВЕТ И АНАЛИЗИРУЕТ ЛИДА...';
+          const agentMsg = document.createElement('div');
+          agentMsg.className = 'ai-msg-row agent';
+          aiChatFeed.appendChild(agentMsg);
+
+          let idx = 0;
+          const text = data.answer;
+          const typer = setInterval(() => {
+            idx += 2;
+            agentMsg.textContent = text.slice(0, idx);
+            aiChatFeed.scrollTop = aiChatFeed.scrollHeight;
+
+            if (idx >= text.length) {
+              clearInterval(typer);
+              aiTypingState.textContent = 'ЛИД ОБРАБОТАН ЗА 1.4 СЕК';
+              crmStatusBadge.classList.add('qualified');
+              crmStatusBadge.textContent = 'ЛИД КВАЛИФИЦИРОВАН -> ОТПРАВЛЕНО В CRM / ТГ';
+              crmWarmth.textContent = data.warmth;
+              crmIntent.textContent = data.intent;
+              crmBudget.textContent = data.budget;
+              crmNextStep.textContent = data.next;
+              aiBusy = false;
+            }
+          }, 16);
+        });
+      });
+
+      /* =========================================================
+         5. AUTO-SELECT SERVICE & SMOOTH SCROLL TO ORDER FORM
+         ========================================================= */
+      window.selectServiceAndScroll = function (serviceName) {
+        const selectEl = document.getElementById('serviceSelect');
+        const orderSection = document.getElementById('order');
+
+        if (selectEl) {
+          for (let i = 0; i < selectEl.options.length; i++) {
+            if (selectEl.options[i].value === serviceName) {
+              selectEl.selectedIndex = i;
+              break;
+            }
+          }
+          selectEl.classList.add('flash-highlight');
+          setTimeout(() => selectEl.classList.remove('flash-highlight'), 1600);
+        }
+
+        if (orderSection) {
+          orderSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      /* =========================================================
+         6. INTERACTIVE COST & TIMELINE CALCULATOR
+         ========================================================= */
+      const calcTypeBtns = document.querySelectorAll('#calcTypeGroup .calc-opt-btn');
+      const calcAddonCards = document.querySelectorAll('#calcAddonsGroup .calc-check-card');
+      const calcUrgencyBtns = document.querySelectorAll('#calcUrgencyGroup .calc-opt-btn');
+      const calcPriceDisplay = document.getElementById('calcPriceDisplay');
+      const calcDaysDisplay = document.getElementById('calcDaysDisplay');
+      const applyCalcToFormBtn = document.getElementById('applyCalcToFormBtn');
+
+      let currentCalcSummary = '';
+      let currentCalcService = 'Премиальный сайт и конверсия';
+
+      function recalculateEstimate() {
+        let basePrice = 35000;
+        let baseDays = 7;
+
+        calcTypeBtns.forEach((btn) => {
+          if (btn.classList.contains('selected')) {
+            basePrice = Number(btn.getAttribute('data-base-price'));
+            baseDays = Number(btn.getAttribute('data-base-days'));
+            currentCalcService = btn.getAttribute('data-service-name');
+          }
+        });
+
+        let addonsPrice = 0;
+        let addonsDays = 0;
+        const chosenAddons = [];
+
+        calcAddonCards.forEach((card) => {
+          if (card.classList.contains('checked')) {
+            addonsPrice += Number(card.getAttribute('data-addon-price'));
+            addonsDays += Number(card.getAttribute('data-addon-days'));
+            chosenAddons.push(card.getAttribute('data-addon-title'));
+          }
+        });
+
+        let mult = 1;
+        let modeLabel = 'Стандартный темп';
+        calcUrgencyBtns.forEach((btn) => {
+          if (btn.classList.contains('selected')) {
+            mult = Number(btn.getAttribute('data-mult'));
+            modeLabel = btn.getAttribute('data-label');
+          }
+        });
+
+        const total = Math.round(((basePrice + addonsPrice) * mult) / 500) * 500;
+        let totalDays = baseDays + addonsDays;
+        if (mult === 1.25) totalDays = Math.max(3, Math.round(totalDays * 0.68));
+        if (mult === 1.8) totalDays += 5;
+
+        const formattedPrice = total.toLocaleString('ru-RU') + ' ₽';
+        calcPriceDisplay.textContent = formattedPrice;
+        calcDaysDisplay.textContent = `ОРИЕНТИРОВОЧНЫЙ СРОК: ~${totalDays} ДНЕЙ`;
+
+        if (mult === 1.8) {
+          currentCalcService = 'Комплексная экосистема (Сайт + Бот + ИИ)';
+        }
+
+        currentCalcSummary = `Расчёт из калькулятора: ${currentCalcService} | Модули: ${chosenAddons.length ? chosenAddons.join(', ') : 'Базовая комплектация'} | Режим: ${modeLabel} | Оценка: ~${formattedPrice} (~${totalDays} дн.)`;
+      }
+
+      calcTypeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          calcTypeBtns.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          recalculateEstimate();
+        });
+      });
+
+      calcAddonCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('checked');
+          const labelSpan = card.querySelector('span:first-child');
+          if (card.classList.contains('checked')) {
+            labelSpan.textContent = labelSpan.textContent.replace('[+]', '[✓]');
+          } else {
+            labelSpan.textContent = labelSpan.textContent.replace('[✓]', '[+]');
+          }
+          recalculateEstimate();
+        });
+      });
+
+      calcUrgencyBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          calcUrgencyBtns.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          recalculateEstimate();
+        });
+      });
+
+      recalculateEstimate();
+
+      applyCalcToFormBtn.addEventListener('click', () => {
+        const briefEl = document.getElementById('projectBrief');
+        if (briefEl) {
+          briefEl.value = currentCalcSummary;
+        }
+        window.selectServiceAndScroll(currentCalcService);
+      });
+
+      /* =========================================================
+         7. FAQ ACCORDION
+         ========================================================= */
+      document.querySelectorAll('.faq-item').forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        const body = item.querySelector('.faq-body');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach((other) => {
+            other.classList.remove('open');
+            other.querySelector('.faq-body').style.maxHeight = null;
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            body.style.maxHeight = body.scrollHeight + 'px';
+          }
+        });
+      });
+
+      /* =========================================================
+         8. MOBILE DRAWER MENU
+         ========================================================= */
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (burgerBtn && mobileMenu) {
+        burgerBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('open');
+          burgerBtn.textContent = mobileMenu.classList.contains('open') ? '[ ЗАКРЫТЬ ]' : '[ МЕНЮ ]';
+        });
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            burgerBtn.textContent = '[ МЕНЮ ]';
+          });
+        });
+      }
+
+      /* =========================================================
+         9. ORDER FORM SUBMISSION -> DIRECT TELEGRAM @BY8OSHIK
+         ========================================================= */
+      const projectOrderForm = document.getElementById('projectOrderForm');
+      const formFeedback = document.getElementById('formFeedback');
+
+      projectOrderForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('clientName').value.trim();
+        const contact = document.getElementById('clientContact').value.trim();
+        const service = document.getElementById('serviceSelect').value;
+        const brief = document.getElementById('projectBrief').value.trim() || 'Обсудить детали в диалоге';
+
+        const compiledMessage =
+          `Здравствуйте! Заявка с сайта BY8OSHIK:\n` +
+          `• Имя/Проект: ${name}\n` +
+          `• Контакт: ${contact}\n` +
+          `• Решение: ${service}\n` +
+          `• Задача: ${brief}`;
+
+        // Copy text to clipboard as helper & open Telegram deep link to @by8oshik
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(compiledMessage).catch(() => {});
+        }
+
+        const tgUrl = `https://t.me/by8oshik?text=${encodeURIComponent(compiledMessage)}`;
+        formFeedback.style.display = 'block';
+        formFeedback.innerHTML =
+          `[ ✓ ЗАЯВКА СФОРМИРОВАНА И СКОПИРОВАНА В БУФЕР ]<br/>` +
+          `Открываем прямой чат с <strong>@by8oshik</strong>. Если окно не открылось автоматически — <a href="${tgUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--fg-milk);text-decoration:underline;">нажмите здесь для отправки в Telegram ↗</a>.`;
+
+        window.open(tgUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      /* =========================================================
+         10. INTERSECTION OBSERVER SCROLL REVEALS
+         ========================================================= */
+      const revealEls = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
